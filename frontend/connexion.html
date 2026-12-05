@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNA — Connexion | Espace Client &amp; Banque</title>
+<meta name="description" content="Connexion sécurisée à l'espace client et à l'espace banque de la Banque Nationale d'Algérie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>/* Thème (auto/clair/sombre) appliqué avant l'affichage : pas de clignotement. */(function(){try{var t=localStorage.getItem('bna_theme_v1');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body class="pub-body">
+
+<!-- ============================ NAVIGATION PUBLIQUE ============================ -->
+<header class="pub-nav">
+  <a class="brand brand--light" href="index.html">
+    <span class="brand__logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5-3.5 8.7-8 11-4.5-2.3-8-6-8-11V5l8-3z" fill="#C9A227"/>
+        <path d="M12 6.4l1.4 3 3.25.36-2.43 2.22.67 3.2L12 13.5l-2.89 1.68.67-3.2L7.35 9.76l3.25-.36L12 6.4z" fill="#06351f"/>
+      </svg>
+    </span>
+    <span class="brand__txt">
+      <span class="brand__name">BNA</span>
+      <span class="brand__sub">Banque Nationale</span>
+    </span>
+  </a>
+  <nav class="pub-nav__links">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#securite">Sécurité</a>
+    <a href="index.html#agences">Agences</a>
+    <a href="connexion.html">Connexion</a>
+  </nav>
+  <div class="pub-nav__cta" style="display:flex;align-items:center;gap:12px">
+    <button class="theme-toggle" data-theme-toggle aria-label="Basculer le thème"></button>
+    <span class="flag-chip">
+      <span class="flag"><svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#ffffff"/><mask id="dzcres0"><rect width="90" height="60" fill="#fff"/><circle cx="49.5" cy="30" r="9.5" fill="#000"/></mask><circle cx="45" cy="30" r="12" fill="#d21034" mask="url(#dzcres0)"/><path d="M53 23.5 L54.53 27.9 L59.18 27.99 L55.47 30.8 L56.82 35.26 L53 32.6 L49.18 35.26 L50.53 30.8 L46.82 27.99 L51.47 27.9 Z" fill="#d21034"/></svg></span>
+      Algérie
+    </span>
+    <a class="btn btn--ghost btn--sm" href="index.html" style="color:#fff;border-color:rgba(255,255,255,.45)">Accueil</a>
+  </div>
+</header>
+
+<!-- ============================ PAGE DE CONNEXION ============================ -->
+<main class="auth-page">
+  <span class="hero__glow g1" aria-hidden="true"></span>
+  <span class="hero__glow g2" aria-hidden="true"></span>
+
+  <div class="auth-content">
+    <div class="auth-brandline reveal">
+      <span class="flag flag--wave" style="width:44px;height:30px"><svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#ffffff"/><mask id="dzcresC"><rect width="90" height="60" fill="#fff"/><circle cx="49.5" cy="30" r="9.5" fill="#000"/></mask><circle cx="45" cy="30" r="12" fill="#d21034" mask="url(#dzcresC)"/><path d="M53 23.5 L54.53 27.9 L59.18 27.99 L55.47 30.8 L56.82 35.26 L53 32.6 L49.18 35.26 L50.53 30.8 L46.82 27.99 L51.47 27.9 Z" fill="#d21034"/></svg></span>
+      <span>Banque Nationale d'Algérie · الجمهورية الجزائرية</span>
+    </div>
+
+    <div class="auth-grid">
+      <!-- Colonne gauche : profils + comptes de démonstration -->
+      <div>
+        <div class="panel reveal">
+          <div class="panel__title">Je me connecte en tant que…</div>
+          <div class="profile-cards">
+            <button type="button" class="profile-card is-active" data-space="CLIENT">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20photo%20d%27un%20client%20algerien%20souriant%2C%20tenue%20moderne%2C%20fond%20studio%20clair%2C%20photo%20professionnelle%20realiste&image_size=square" alt="Profil client">
+              <b>Client</b><span>Particulier</span>
+            </button>
+            <button type="button" class="profile-card" data-space="AGENT">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20photo%20d%27un%20agent%20bancaire%20algerien%20en%20costume%2C%20fond%20studio%20clair%2C%20photo%20professionnelle%20realiste&image_size=square" alt="Profil agent">
+              <b>Agent</b><span>Guichet</span>
+            </button>
+            <button type="button" class="profile-card" data-space="ADMIN">
+              <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=portrait%20photo%20d%27un%20administrateur%20bancaire%20algerien%20en%20costume%2C%20fond%20studio%20clair%2C%20photo%20professionnelle%20realiste&image_size=square" alt="Profil administrateur">
+              <b>Admin</b><span>Direction</span>
+            </button>
+          </div>
+          <p class="tiny muted" style="margin:12px 0 0">Chaque statut est un accès distinct : l'Agent et l'Administrateur exigent chacun leur propre code secret.</p>
+        </div>
+
+        <div class="panel reveal">
+          <div class="panel__title">Comptes de démonstration</div>
+          <div class="demo-accounts" id="demoAccounts"></div>
+          <p class="tiny muted" style="margin:12px 0 0">Cliquez sur un compte pour préremplir l'e-mail et le mot de passe. Le code secret (agent ou administrateur) reste à saisir pour les espaces professionnels.</p>
+        </div>
+      </div>
+
+      <!-- Colonne droite : carte de connexion -->
+      <section class="auth-card reveal" id="connexion" aria-label="Connexion">
+      <div class="auth-card__head">
+        <h2>Connexion à votre espace</h2>
+        <p>Choisissez votre profil, puis saisissez vos identifiants.</p>
+      </div>
+
+      <!-- Onglets : un statut par accès — Client / Agent / Administrateur -->
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" data-space="CLIENT" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          Client
+        </button>
+        <button class="tab" data-space="AGENT" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M17 8h4"/></svg>
+          Agent
+        </button>
+        <button class="tab" data-space="ADMIN" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          Administrateur
+        </button>
+      </div>
+
+      <div id="authAlert"></div>
+
+      <form id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="email">Adresse e-mail</label>
+          <input class="input" type="email" id="email" name="email" placeholder="prenom.nom@exemple.dz" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <div class="input-group">
+            <input class="input" type="password" id="password" name="password" placeholder="••••••••" required>
+            <button type="button" class="toggle-eye" data-toggle="password">Afficher</button>
+          </div>
+        </div>
+
+        <!-- Champ spécifique CLIENT : code confidentiel secondaire (PIN de détresse) -->
+        <div class="field" id="pinField">
+          <label for="pin">Code confidentiel secondaire <span class="muted tiny">(facultatif)</span></label>
+          <div class="input-group">
+            <input class="input" type="password" id="pin" name="pin" placeholder="••••" maxlength="12">
+            <button type="button" class="toggle-eye" data-toggle="pin">Afficher</button>
+          </div>
+          <div class="hint">Code confidentiel secondaire utilisé pour vos opérations sensibles.</div>
+        </div>
+
+        <!-- Champ spécifique AGENT : code secret agent (obligatoire) -->
+        <div class="field" id="agentField" hidden>
+          <label for="agentCode">Code secret agent <span class="tiny" style="color:var(--red-600)">*obligatoire</span></label>
+          <div class="input-group">
+            <input class="input" type="password" id="agentCode" name="agentCode" placeholder="Code agent à 6+ caractères">
+            <button type="button" class="toggle-eye" data-toggle="agentCode">Afficher</button>
+          </div>
+          <div class="hint">Accès réservé aux agents habilités. Un client ne peut pas ouvrir cet espace.</div>
+        </div>
+
+        <!-- Champ spécifique ADMINISTRATEUR : code secret administrateur (obligatoire) -->
+        <div class="field" id="adminField" hidden>
+          <label for="adminCode">Code secret administrateur <span class="tiny" style="color:var(--red-600)">*obligatoire</span></label>
+          <div class="input-group">
+            <input class="input" type="password" id="adminCode" name="adminCode" placeholder="Code administrateur à 6+ caractères">
+            <button type="button" class="toggle-eye" data-toggle="adminCode">Afficher</button>
+          </div>
+          <div class="hint">Accès réservé à la direction. Le code administrateur est distinct du code agent.</div>
+        </div>
+
+        <button class="btn btn--block" type="submit" id="loginBtn">Ouvrir ma session</button>
+      </form>
+
+      <div class="auth-note">
+        En vous connectant, vous acceptez la charte de sécurité et le suivi des accès.
+      </div>
+      </section>
+    </div>
+
+    <!-- Demande d'ouverture de compte -->
+    <div class="panel auth-request reveal">
+      <div class="panel__title">Demande d'ouverture de compte</div>
+      <div id="requestAlert"></div>
+      <form id="requestForm">
+        <div class="grid grid--2">
+          <div class="field"><label for="rqFirst">Prénom</label><input class="input" id="rqFirst" required></div>
+          <div class="field"><label for="rqLast">Nom</label><input class="input" id="rqLast" required></div>
+          <div class="field"><label for="rqEmail">Adresse e-mail</label><input class="input" type="email" id="rqEmail" required></div>
+          <div class="field"><label for="rqPhone">Téléphone</label><input class="input" id="rqPhone" placeholder="+213…"></div>
+        </div>
+        <div class="field"><label for="rqRole">Type de compte demandé</label>
+          <select class="input" id="rqRole">
+            <option value="CLIENT">Client — particulier</option>
+            <option value="AGENT">Agent — personnel de guichet</option>
+            <option value="ADMIN">Administrateur — direction</option>
+          </select>
+        </div>
+        <div class="field"><label for="rqPassword">Mot de passe (mot secret) <span class="tiny" style="color:var(--red-600)">*obligatoire</span></label>
+          <div class="input-group">
+            <input class="input" type="password" id="rqPassword" placeholder="6 caractères minimum" required>
+            <button type="button" class="toggle-eye" data-toggle="rqPassword">Afficher</button>
+          </div>
+          <div class="hint">C'est vous qui choisissez votre mot de passe. Il servira à vous connecter une fois la demande approuvée.</div>
+        </div>
+
+        <!-- Compte client : code confidentiel secondaire -->
+        <div class="field" id="rqPinField">
+          <label for="rqPin">Code confidentiel secondaire <span class="tiny" style="color:var(--red-600)">*obligatoire</span></label>
+          <div class="input-group">
+            <input class="input" type="password" id="rqPin" placeholder="4 caractères minimum">
+            <button type="button" class="toggle-eye" data-toggle="rqPin">Afficher</button>
+          </div>
+          <div class="hint">Code confidentiel secondaire pour vos opérations sensibles. Il est distinct de votre code de détresse (réglable dans votre profil).</div>
+        </div>
+
+        <!-- Compte client : carte d'identité nationale -->
+        <div class="field" id="rqNinField">
+          <label for="rqNin">N° de carte d'identité nationale <span class="tiny" style="color:var(--red-600)">*obligatoire</span></label>
+          <input class="input" id="rqNin" inputmode="numeric" maxlength="18" placeholder="9 ou 18 chiffres">
+          <div class="hint">Numéro de votre carte d'identité nationale (9 chiffres) ou NIN (18 chiffres). Il sert à vérifier votre identité.</div>
+        </div>
+
+        <!-- Compte client : type et devise du compte demandé -->
+        <div class="grid grid--2" id="rqAccountFields">
+          <div class="field"><label for="rqAccountType">Type de compte</label>
+            <select class="input" id="rqAccountType">
+              <option value="COURANT">Compte courant</option>
+              <option value="EPARGNE">Compte épargne</option>
+              <option value="DEVISE">Compte devise</option>
+            </select>
+          </div>
+          <div class="field"><label for="rqAccountCurrency">Devise</label>
+            <select class="input" id="rqAccountCurrency">
+              <option value="DZD">Dinar algérien (DZD)</option>
+              <option value="EUR">Euro (EUR)</option>
+              <option value="USD">Dollar US (USD)</option>
+            </select>
+          </div>
+        </div>
+        <div class="hint" style="margin:-4px 0 12px">Un client peut demander plusieurs comptes (courant, épargne, devise) en renvoyant une demande avec le même e-mail.</div>
+
+        <!-- Statut professionnel : code secret agent ou administrateur -->
+        <div class="field" id="rqSecretField" hidden>
+          <label for="rqSecret">Code secret professionnel <span class="tiny" style="color:var(--red-600)">*obligatoire</span></label>
+          <div class="input-group">
+            <input class="input" type="password" id="rqSecret" placeholder="6 caractères minimum">
+            <button type="button" class="toggle-eye" data-toggle="rqSecret">Afficher</button>
+          </div>
+          <div class="hint">Code secret exigé pour accéder à l'espace agent ou administrateur (distinct selon le statut).</div>
+        </div>
+
+        <div class="field"><label for="rqMsg">Message (facultatif)</label><input class="input" id="rqMsg" placeholder="Précisions sur votre demande"></div>
+        <button class="btn btn--gold" type="submit">Envoyer la demande</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="brand">
+    <span class="brand__logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5-3.5 8.7-8 11-4.5-2.3-8-6-8-11V5l8-3z" fill="#C9A227"/>
+        <path d="M12 6.4l1.4 3 3.25.36-2.43 2.22.67 3.2L12 13.5l-2.89 1.68.67-3.2L7.35 9.76l3.25-.36L12 6.4z" fill="#06351f"/>
+      </svg>
+    </span>
+    <span class="brand__txt">
+      <span class="brand__name">BNA</span>
+      <span class="brand__sub">Banque Nationale d'Algérie</span>
+    </span>
+  </div>
+  <p>Site de démonstration à but pédagogique. Personnes, comptes et taux sont fictifs.</p>
+  <p class="tiny">© 2026 BNA — Tous droits réservés.</p>
+</footer>
+
+<script src="js/store.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

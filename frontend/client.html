@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Client — BNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>/* Thème (auto/clair/sombre) appliqué avant l'affichage : pas de clignotement. */(function(){try{var t=localStorage.getItem('bna_theme_v1');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body>
+
+<div class="app">
+  <!-- ==================== BARRE LATÉRALE (côté gauche) ==================== -->
+  <aside class="sidebar no-print">
+    <div class="brand brand--light">
+      <span class="brand__logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.7-8 11-4.5-2.3-8-6-8-11V5l8-3z" fill="#C9A227"/><path d="M12 6.4l1.4 3 3.25.36-2.43 2.22.67 3.2L12 13.5l-2.89 1.68.67-3.2L7.35 9.76l3.25-.36L12 6.4z" fill="#06351f"/></svg>
+      </span>
+      <span class="brand__txt"><span class="brand__name">BNA</span><span class="brand__sub">Espace Client</span></span>
+      <span class="flag" style="width:26px;height:18px;margin-left:auto"><svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#ffffff"/><mask id="dzcresA"><rect width="90" height="60" fill="#fff"/><circle cx="49.5" cy="30" r="9.5" fill="#000"/></mask><circle cx="45" cy="30" r="12" fill="#d21034" mask="url(#dzcresA)"/><path d="M53 23.5 L54.53 27.9 L59.18 27.99 L55.47 30.8 L56.82 35.26 L53 32.6 L49.18 35.26 L50.53 30.8 L46.82 27.99 L51.47 27.9 Z" fill="#d21034"/></svg></span>
+    </div>
+
+    <div class="nav__title">Navigation</div>
+    <button class="nav__item is-active" data-view="dash">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg> Tableau de bord
+    </button>
+    <button class="nav__item" data-view="comptes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg> Mes comptes
+    </button>
+    <button class="nav__item" data-view="virements">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg> Virements
+    </button>
+    <button class="nav__item" data-view="depot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v10m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg> Dépôt
+    </button>
+    <button class="nav__item" data-view="retrait">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V11m0 0l-4 4m4-4l4 4"/><path d="M4 7V5a2 2 0 012-2h12a2 2 0 012 2v2"/></svg> Retrait
+    </button>
+    <button class="nav__item" data-view="releve">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M8 12h8M8 16h8M8 8h5"/></svg> Relevés &amp; impression
+    </button>
+
+    <div class="nav__title">Mon espace</div>
+    <button class="nav__item" data-view="profil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Mon profil
+    </button>
+    <button class="nav__item" data-view="securite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg> Sécurité
+    </button>
+
+    <div class="sidebar__foot">
+      <button class="nav__item" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Déconnexion
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== ZONE PRINCIPALE ==================== -->
+  <div class="main">
+    <header class="topbar no-print">
+      <div>
+        <div class="topbar__title" id="viewTitle">Tableau de bord</div>
+        <div class="topbar__sub" id="viewSub">Vue d'ensemble de vos comptes</div>
+      </div>
+      <div class="topbar__right">
+        <button class="theme-toggle" id="hideBalBtn" aria-label="Masquer les soldes"></button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Basculer le thème"></button>
+        <div class="user-chip">
+          <div class="text right">
+            <div class="name" id="userName">—</div>
+            <div class="role" id="userRole">Client</div>
+          </div>
+          <div class="avatar" id="userAvatar">—</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ========== SECTION : TABLEAU DE BORD ========== -->
+      <section class="section is-active" id="view-dash">
+        <div class="grid grid--4 mb">
+          <div class="card"><div class="stat"><span class="stat__label">Solde total (DA)</span><span class="stat__value" id="kpiTotalDzd">—</span><span class="stat__delta up">Comptes actifs</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Comptes ouverts</span><span class="stat__value" id="kpiAccounts">—</span><span class="stat__delta up">DZD · EUR · USD</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Opérations (30 j)</span><span class="stat__value" id="kpiTx">—</span><span class="stat__delta up">Toutes catégories</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Statut du compte</span><span class="stat__value" style="font-size:1.1rem;color:var(--green-600)">Vérifié</span><span class="stat__delta up">KYC approuvé</span></div></div>
+        </div>
+
+        <div class="grid grid--3 mb" id="dashCards"></div>
+
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Dernières opérations</span><span class="card__hint">Tous comptes</span></div>
+            <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Libellé</th><th class="right">Montant</th></tr></thead><tbody id="dashTx"></tbody></table></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">Répartition des flux</span><span class="card__hint">Crédits / Débits</span></div>
+            <div class="bars" id="dashBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION : MES COMPTES ========== -->
+      <section class="section" id="view-comptes">
+        <div class="card mb">
+          <div class="card__head"><span class="card__title">Mes comptes bancaires</span><span class="card__hint">Cliquez sur un compte pour voir le détail</span></div>
+          <div class="grid grid--3" id="accountsGrid"></div>
+        </div>
+        <div class="card" id="accountDetail" hidden>
+          <div class="card__head">
+            <span class="card__title" id="acdTitle">Détail du compte</span>
+            <button class="btn btn--ghost btn--sm no-print" id="printTxBtn">Imprimer les opérations</button>
+          </div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Libellé</th><th>Catégorie</th><th class="right">Montant</th></tr></thead><tbody id="acdTx"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION : VIREMENTS ========== -->
+      <section class="section" id="view-virements">
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Nouveau virement</span><span class="badge badge--green">Sécurisé</span></div>
+            <div id="trAlert"></div>
+            <form id="transferForm">
+              <div class="field">
+                <label for="trFrom">Compte à débiter</label>
+                <select class="input" id="trFrom" required></select>
+              </div>
+              <div class="field">
+                <label for="trTo">Compte bénéficiaire</label>
+                <select class="input" id="trTo" required></select>
+                <div class="hint">Comptes BNA existants, dans la même devise que le compte à débiter.</div>
+              </div>
+              <div class="field">
+                <label for="trAmount">Montant</label>
+                <input class="input" id="trAmount" type="number" min="1" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="field">
+                <label for="trLabel">Motif du virement</label>
+                <select class="input" id="trLabel">
+                  <option value="Virement courant">Virement courant</option>
+                  <option value="Loyer">Loyer</option>
+                  <option value="Facture / charges">Facture / charges</option>
+                  <option value="Salaire">Salaire</option>
+                  <option value="Aide familiale">Aide familiale</option>
+                  <option value="Paiement fournisseur">Paiement fournisseur</option>
+                  <option value="Épargne">Épargne</option>
+                </select>
+              </div>
+              <button class="btn btn--block" type="submit">Valider le virement</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">Mes bénéficiaires enregistrés</span></div>
+            <div class="table-wrap"><table class="tbl"><thead><tr><th>Nom</th><th>Numéro de compte</th><th></th></tr></thead><tbody id="beneList"></tbody></table></div>
+            <p class="small muted mt">Astuce : vous pouvez virer directement entre vos propres comptes de même devise.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION : DÉPÔT ========== -->
+      <section class="section" id="view-depot">
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Déposer des espèces</span><span class="badge badge--green">Crédit</span></div>
+            <div id="dpAlert"></div>
+            <form id="depositForm">
+              <div class="field">
+                <label for="dpAccount">Compte à créditer</label>
+                <select class="input" id="dpAccount" required></select>
+              </div>
+              <div class="field">
+                <label for="dpAmount">Montant</label>
+                <input class="input" id="dpAmount" type="number" min="1" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="field">
+                <label for="dpLabel">Motif du dépôt</label>
+                <select class="input" id="dpLabel">
+                  <option value="Dépôt espèces">Dépôt espèces</option>
+                  <option value="Versement guichet">Versement guichet</option>
+                  <option value="Salaire">Salaire</option>
+                  <option value="Virement reçu">Virement reçu</option>
+                  <option value="Alimentation épargne">Alimentation épargne</option>
+                  <option value="Remboursement">Remboursement</option>
+                </select>
+              </div>
+              <button class="btn btn--block" type="submit">Valider le dépôt</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">Mes comptes</span><span class="card__hint">Soldes disponibles</span></div>
+            <div class="table-wrap"><table class="tbl"><thead><tr><th>Compte</th><th>Devise</th><th class="right">Solde</th></tr></thead><tbody id="dpAccounts"></tbody></table></div>
+            <p class="small muted mt">Le dépôt crédite immédiatement le compte sélectionné.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION : RETRAIT ========== -->
+      <section class="section" id="view-retrait">
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Retirer des espèces</span><span class="badge badge--gold">Débit</span></div>
+            <div id="wdAlert"></div>
+            <form id="withdrawForm">
+              <div class="field">
+                <label for="wdAccount">Compte à débiter</label>
+                <select class="input" id="wdAccount" required></select>
+              </div>
+              <div class="field">
+                <label for="wdAmount">Montant</label>
+                <input class="input" id="wdAmount" type="number" min="1" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="field">
+                <label for="wdLabel">Motif du retrait</label>
+                <select class="input" id="wdLabel">
+                  <option value="Retrait espèces">Retrait espèces</option>
+                  <option value="Retrait guichet">Retrait guichet</option>
+                  <option value="Retrait DAB">Retrait DAB</option>
+                  <option value="Frais bancaires">Frais bancaires</option>
+                  <option value="Achat">Achat</option>
+                  <option value="Autre">Autre</option>
+                </select>
+              </div>
+              <button class="btn btn--block" type="submit">Valider le retrait</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">Mes comptes</span><span class="card__hint">Solde disponible</span></div>
+            <div class="table-wrap"><table class="tbl"><thead><tr><th>Compte</th><th>Devise</th><th class="right">Solde</th></tr></thead><tbody id="wdAccounts"></tbody></table></div>
+            <p class="small muted mt">Le retrait est refusé si le solde est insuffisant.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION : RELEVÉS & IMPRESSION ========== -->
+      <section class="section" id="view-releve">
+        <div class="card no-print mb">
+          <div class="card__head"><span class="card__title">Relevé d'opérations</span></div>
+          <div id="relAlert"></div>
+          <div class="field"><label for="relAccount">N° de compte</label><select class="input" id="relAccount"></select></div>
+          <div class="grid grid--2">
+            <div class="field" style="margin:0"><label>Du <span class="tiny muted">(facultatif — اختياري)</span></label><div style="display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:6px"><select class="input" id="relFromD" aria-label="Jour"></select><select class="input" id="relFromM" aria-label="Mois"></select><select class="input" id="relFromY" aria-label="Année"></select></div></div>
+            <div class="field" style="margin:0"><label>Au</label><div style="display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:6px"><select class="input" id="relToD" aria-label="Jour"></select><select class="input" id="relToM" aria-label="Mois"></select><select class="input" id="relToY" aria-label="Année"></select></div></div>
+          </div>
+          <div class="hint" style="margin:8px 0 14px">Choisissez le jour, le mois et l'année. Laissez « Du » vide pour partir de l'ouverture du compte.</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn--ghost" type="button" id="previewReleveBtn">Afficher le relevé</button>
+            <button class="btn" type="button" id="printReleveBtn">Imprimer le relevé</button>
+          </div>
+        </div>
+
+        <!-- Zone imprimable -->
+        <div class="card releve-paper" id="releveSheet"></div>
+      </section>
+
+      <!-- ========== SECTION : MON PROFIL ========== -->
+      <section class="section" id="view-profil">
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Informations personnelles</span></div>
+            <div id="profilAlert"></div>
+            <form id="profileForm">
+              <div class="field"><label for="pFirst">Prénom</label><input class="input" id="pFirst" required></div>
+              <div class="field"><label for="pLast">Nom</label><input class="input" id="pLast" required></div>
+              <div class="field"><label for="pPhone">Téléphone</label><input class="input" id="pPhone" placeholder="+213…"></div>
+              <div class="field"><label for="pAddress">Adresse</label><input class="input" id="pAddress"></div>
+              <div class="field"><label for="pNin">N° de carte d'identité nationale</label><input class="input" id="pNin" readonly>
+                <div class="hint">Non modifiable : pour toute correction, adressez-vous à votre agence.</div></div>
+              <div class="field"><label for="pLang">Langue préférée</label>
+                <select class="input" id="pLang"><option value="fr">Français</option><option value="ar">العربية</option></select>
+              </div>
+              <button class="btn btn--block" type="submit">Enregistrer les modifications</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">Codes confidentiels</span></div>
+            <form id="pinForm">
+              <div class="field">
+                <label for="pDuress">Code de détresse</label>
+                <input class="input" id="pDuress" placeholder="4 à 6 chiffres">
+                <div class="hint">Ce code discret vous permet d'alerter l'agence en cas de contrainte, sans éveiller de soupçons. Il est distinct de votre code confidentiel secondaire.</div>
+              </div>
+              <button class="btn btn--ghost btn--block" type="submit">Mettre à jour le code de détresse</button>
+            </form>
+            <div class="alert alert--info mt">Identifiant client : <b id="pCustNum">—</b> · Agence : <b>Agence Centrale — Alger</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== SECTION : SÉCURITÉ ========== -->
+      <section class="section" id="view-securite">
+        <div class="grid grid--3 mb">
+          <div class="card stat"><div class="stat__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V6l8-3z"/></svg></div><div><span class="stat__label">Session</span><span class="stat__value" style="font-size:1rem">Ouverte &amp; protégée</span></div></div>
+          <div class="card stat"><div class="stat__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span class="stat__label">Connexion</span><span class="stat__value" style="font-size:1rem" id="secSince">—</span></div></div>
+          <div class="card stat"><div class="stat__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 4-3 6-7 8-4-2-7-4-7-8V7z"/></svg></div><div><span class="stat__label">Niveau de protection</span><span class="stat__value" style="font-size:1rem;color:var(--green-600)">Élevé</span></div></div>
+        </div>
+        <div class="card">
+          <div class="card__head"><span class="card__title">Activité de sécurité de mon compte</span><span class="card__hint">Vos 10 dernières actions sensibles</span></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Détail</th></tr></thead><tbody id="secMyLogs"></tbody></table></div>
+        </div>
+        <div class="card mt" id="pwdCard">
+          <div class="card__head"><span class="card__title">Changer mon mot de passe</span></div>
+          <div id="pwdAlert"></div>
+          <form id="pwdForm" autocomplete="off">
+            <div class="field"><label for="pwdCur">Mot de passe actuel</label>
+              <div class="input-group"><input class="input" type="password" id="pwdCur" required><button type="button" class="toggle-eye" data-toggle="pwdCur">Afficher</button></div>
+            </div>
+            <div class="field"><label for="pwdNew">Nouveau mot de passe</label>
+              <div class="input-group"><input class="input" type="password" id="pwdNew" placeholder="6 caractères minimum" required><button type="button" class="toggle-eye" data-toggle="pwdNew">Afficher</button></div>
+            </div>
+            <div class="field"><label for="pwdConf">Confirmer le nouveau mot de passe</label>
+              <div class="input-group"><input class="input" type="password" id="pwdConf" required><button type="button" class="toggle-eye" data-toggle="pwdConf">Afficher</button></div>
+            </div>
+            <button class="btn" type="submit">Mettre à jour le mot de passe</button>
+          </form>
+        </div>
+        <div class="card mt">
+          <div class="card__head"><span class="card__title">Conseils de protection</span></div>
+          <div class="grid grid--3">
+            <p class="small muted" style="margin:0"><b>Ne partagez jamais</b> votre mot de passe ni votre code secondaire, même avec un agent.</p>
+            <p class="small muted" style="margin:0"><b>Vérifiez l'URL</b> avant de saisir vos identifiants sur une page de connexion.</p>
+            <p class="small muted" style="margin:0"><b>Signalez toute anomalie</b> : une opération inconnue doit être déclarée à votre agence.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/store.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/client.js"></script>
+</body>
+</html>

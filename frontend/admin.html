@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Banque — Administration | BNA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* Applique le thème (clair/nuit) avant l'affichage pour éviter un clignotement. */
+  (function(){try{var t=localStorage.getItem('bna_theme_v1');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+</head>
+<body>
+
+<div class="app">
+  <!-- ==================== BARRE LATÉRALE (côté gauche) ==================== -->
+  <aside class="sidebar no-print">
+    <div class="brand brand--light">
+      <span class="brand__logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.7-8 11-4.5-2.3-8-6-8-11V5l8-3z" fill="#C9A227"/><path d="M12 6.4l1.4 3 3.25.36-2.43 2.22.67 3.2L12 13.5l-2.89 1.68.67-3.2L7.35 9.76l3.25-.36L12 6.4z" fill="#06351f"/></svg>
+      </span>
+      <span class="brand__txt"><span class="brand__name">BNA</span><span class="brand__sub">Administration</span></span>
+      <span class="flag" style="width:26px;height:18px;margin-left:auto"><svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#ffffff"/><mask id="dzcresB"><rect width="90" height="60" fill="#fff"/><circle cx="49.5" cy="30" r="9.5" fill="#000"/></mask><circle cx="45" cy="30" r="12" fill="#d21034" mask="url(#dzcresB)"/><path d="M53 23.5 L54.53 27.9 L59.18 27.99 L55.47 30.8 L56.82 35.26 L53 32.6 L49.18 35.26 L50.53 30.8 L46.82 27.99 L51.47 27.9 Z" fill="#d21034"/></svg></span>
+    </div>
+
+    <div class="nav__title">Pilotage</div>
+    <button class="nav__item is-active" data-view="dash">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg> Tableau de bord
+    </button>
+    <button class="nav__item" data-view="clients">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M17 8h5M19.5 5.5v5"/></svg> Clients
+    </button>
+    <button class="nav__item" data-view="comptes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/></svg> Comptes
+    </button>
+    <button class="nav__item" data-view="operations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/></svg> Opérations
+    </button>
+    <button class="nav__item" data-view="demandes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9 6 9-6"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg> Demandes <span class="badge badge--gold" id="requestCountBadge" style="margin-left:auto">0</span>
+    </button>
+
+    <div class="nav__title">Sécurité &amp; analyse</div>
+    <button class="nav__item" data-view="securite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V6l8-3z"/><path d="M12 8v4M12 16h.01"/></svg> Alertes &amp; Accès <span class="badge badge--red-solid" id="alertCountBadge" style="margin-left:auto">0</span>
+    </button>
+    <button class="nav__item" data-view="analyse">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Analyse
+    </button>
+    <button class="nav__item" data-view="staff">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M18 3l1.2 2.6L22 6l-2 2 .5 2.7L18 9.4 15.5 10.7 16 8 14 6l2.8-.4L18 3z"/></svg> Personnel
+    </button>
+    <button class="nav__item" data-view="parametres">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 00-2-1.2l-.3-2.6h-4l-.3 2.6a7 7 0 00-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 005 12a7 7 0 00.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 002 1.2l.3 2.6h4l.3-2.6a7 7 0 002-1.2l2.4 1 2-3.4-2-1.6A7 7 0 0019 12z"/></svg> Paramètres
+    </button>
+
+    <div class="sidebar__foot">
+      <button class="nav__item" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg> Déconnexion
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== ZONE PRINCIPALE ==================== -->
+  <div class="main">
+    <header class="topbar no-print">
+      <div>
+        <div class="topbar__title" id="viewTitle">Tableau de bord</div>
+        <div class="topbar__sub" id="viewSub">Supervision de l'agence</div>
+      </div>
+      <div class="topbar__right">
+        <button class="theme-toggle" id="hideBalBtn" aria-label="Masquer les soldes"></button>
+        <button class="theme-toggle" data-theme-toggle aria-label="Basculer le thème"></button>
+        <span class="badge badge--gold" id="staffBadge">Personnel habilité</span>
+        <div class="user-chip">
+          <div class="text right">
+            <div class="name" id="userName">—</div>
+            <div class="role" id="userRole">—</div>
+          </div>
+          <div class="avatar" id="userAvatar">—</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ========== TABLEAU DE BORD ========== -->
+      <section class="section is-active" id="view-dash">
+        <div class="grid grid--4 mb">
+          <div class="card"><div class="stat"><span class="stat__label">Clients</span><span class="stat__value" id="kpiClients">—</span><span class="stat__delta up">Dossiers actifs</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Comptes</span><span class="stat__value" id="kpiAccounts">—</span><span class="stat__delta up">Toutes devises</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Encours total (DZD)</span><span class="stat__value" id="kpiTotal">—</span><span class="stat__delta up">Dépôts clients</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Alertes de sécurité</span><span class="stat__value" id="kpiAlerts" style="color:var(--red-600)">—</span><span class="stat__delta down">Dont détresse : <b id="kpiDuress">0</b></span></div></div>
+        </div>
+
+        <div class="grid grid--2 mb">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Volume par catégorie d'opération</span><span class="card__hint">Toutes devises confondues</span></div>
+            <div id="catDonut" class="flex" style="gap:26px;align-items:center">
+              <div style="position:relative"><div class="donut" id="donutRing"><span>—</span></div></div>
+              <div class="legend" id="catLegend" style="flex:1"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">Journal de sécurité récent</span><button class="btn btn--ghost btn--sm" data-goto="securite">Tout voir</button></div>
+            <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Niveau</th><th>Message</th></tr></thead><tbody id="dashLogs"></tbody></table></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><span class="card__title">Dernières opérations clients</span><span class="card__hint">Flux en temps réel (simulé)</span></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Client</th><th>Libellé</th><th class="right">Montant</th></tr></thead><tbody id="dashOps"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== CLIENTS ========== -->
+      <section class="section" id="view-clients">
+        <div class="card mb">
+          <div class="card__head"><span class="card__title">Dossiers clients</span>
+            <input class="input" id="clientSearch" placeholder="Rechercher par nom, e-mail ou n° client…" style="max-width:320px">
+          </div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>N° client</th><th>Nom &amp; prénom</th><th>E-mail</th><th>Téléphone</th><th>Comptes</th><th>Statut</th><th></th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== COMPTES ========== -->
+      <section class="section" id="view-comptes">
+        <div class="card">
+          <div class="card__head"><span class="card__title">Comptes bancaires de l'agence</span><span class="card__hint">Modifiez le statut d'un compte</span></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Numéro</th><th>Titulaire</th><th>Type</th><th>Devise</th><th class="right">Solde</th><th>Statut</th><th></th></tr></thead><tbody id="accountsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== OPÉRATIONS ========== -->
+      <section class="section" id="view-operations">
+        <div class="grid grid--2">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Nouvelle opération</span><span class="badge badge--gold">Agent / Administrateur</span></div>
+            <div id="opAlert"></div>
+            <p class="small muted">Réalisez une opération au guichet sur le compte d'un client.</p>
+            <form id="opForm">
+              <div class="field"><label for="opType">Type d'opération</label>
+                <select class="input" id="opType">
+                  <option value="VERSEMENT">Versement (dépôt d'espèces)</option>
+                  <option value="RETRAIT">Retrait (retrait d'espèces)</option>
+                  <option value="VIREMENT">Virement vers un autre compte</option>
+                  <option value="CHQ_RETOUR">Chèque retourné (impayé)</option>
+                  <option value="RET_CHQ">Retrait par chèque</option>
+                  <option value="AGIOS">Agios (intérêts et frais)</option>
+                </select>
+              </div>
+              <div class="field"><label for="opAccount">Compte client</label>
+                <select class="input" id="opAccount" required></select>
+              </div>
+              <div class="field" id="opTargetField" hidden><label for="opTarget">Compte bénéficiaire (numéro)</label>
+                <input class="input" id="opTarget" placeholder="Ex. BNA10001379">
+              </div>
+              <div class="field" id="opChqField" hidden><label for="opChqNum">N° du chèque</label>
+                <input class="input" id="opChqNum" placeholder="Ex. 0570902">
+              </div>
+              <div class="grid grid--2" id="opAgiosField" hidden>
+                <div class="field"><label for="opFrom">Agios du</label><input class="input" type="date" id="opFrom"></div>
+                <div class="field"><label for="opTo">au</label><input class="input" type="date" id="opTo"></div>
+              </div>
+              <div class="field"><label for="opAmount">Montant</label>
+                <input class="input" id="opAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+              </div>
+              <div class="field"><label for="opLabel">Libellé (facultatif)</label>
+                <input class="input" id="opLabel" placeholder="Ex. Versement guichet">
+              </div>
+              <button class="btn btn--block" type="submit">Exécuter l'opération</button>
+            </form>
+          </div>
+          <div class="card" id="openAccCard">
+            <div class="card__head"><span class="card__title">Ouvrir un compte à un client</span></div>
+            <div id="openAccAlert"></div>
+            <p class="small muted">Créer un compte bancaire et, si besoin, le doter d'un solde initial.</p>
+            <form id="openAccForm">
+              <div class="field"><label for="oaClient">Client</label>
+                <select class="input" id="oaClient" required></select>
+              </div>
+              <div class="field"><label for="oaType">Type de compte</label>
+                <select class="input" id="oaType">
+                  <option value="COURANT">Courant</option>
+                  <option value="EPARGNE">Épargne</option>
+                </select>
+              </div>
+              <div class="field"><label for="oaCurrency">Devise</label>
+                <select class="input" id="oaCurrency">
+                  <option value="DZD">DZD — Dinar algérien</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="USD">USD — Dollar US</option>
+                </select>
+              </div>
+              <div class="field"><label for="oaInitial">Solde initial</label>
+                <input class="input" id="oaInitial" type="number" min="0" step="0.01" value="0">
+              </div>
+              <button class="btn btn--block btn--gold" type="submit">Ouvrir le compte</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card mt">
+          <div class="card__head"><span class="card__title">Toutes les opérations</span>
+            <select class="input" id="opFilter" style="max-width:240px">
+              <option value="">Toutes les catégories</option>
+              <option value="VIREMENT">Virement</option>
+              <option value="RETRAIT">Retrait</option>
+              <option value="VERSEMENT">Versement</option>
+              <option value="SALAIRE">Salaire</option>
+              <option value="FACTURE">Facture</option>
+              <option value="ACHAT">Achat</option>
+              <option value="FRAIS">Frais</option>
+              <option value="CHQ_RETOUR">Chèque retourné</option>
+              <option value="RET_CHQ">Retrait par chèque</option>
+              <option value="AGIOS">Agios</option>
+              <option value="EPARGNE">Épargne</option>
+            </select>
+          </div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Client</th><th>Compte</th><th>Libellé</th><th>Catégorie</th><th class="right">Montant</th></tr></thead><tbody id="opsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== DEMANDES D'OUVERTURE DE COMPTE ========== -->
+      <section class="section" id="view-demandes">
+        <div class="card mb" id="staffReqCard">
+          <div class="card__head"><span class="card__title">Créer une demande d'ouverture au guichet</span><span class="badge badge--grey">Agent / Administrateur</span></div>
+          <div id="staffReqAlert"></div>
+          <p class="small muted">Enregistrez la demande d'ouverture d'un client. La validation (approbation ou rejet) reste décidée par l'administrateur.</p>
+          <form id="staffReqForm">
+            <div class="grid grid--2">
+              <div class="field"><label for="srFirst">Prénom</label><input class="input" id="srFirst" required></div>
+              <div class="field"><label for="srLast">Nom</label><input class="input" id="srLast" required></div>
+              <div class="field"><label for="srEmail">E-mail</label><input class="input" id="srEmail" type="email" required></div>
+              <div class="field"><label for="srPhone">Téléphone</label><input class="input" id="srPhone"></div>
+              <div class="field"><label for="srType">Type de compte</label>
+                <select class="input" id="srType">
+                  <option value="COURANT">Courant</option>
+                  <option value="EPARGNE">Épargne</option>
+                  <option value="DEVISE">Devise</option>
+                </select>
+              </div>
+              <div class="field"><label for="srCurrency">Devise</label>
+                <select class="input" id="srCurrency">
+                  <option value="DZD">DZD — Dinar algérien</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="USD">USD — Dollar US</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label for="srNin">N° carte d'identité nationale</label><input class="input" id="srNin" inputmode="numeric" maxlength="18" placeholder="9 ou 18 chiffres" required></div>
+                <div class="field"><label for="srMessage">Note (facultatif)</label><input class="input" id="srMessage" placeholder="Ex. Compte courant principal"></div>
+            <button class="btn btn--block" type="submit">Enregistrer la demande</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card__head"><span class="card__title">Demandes d'ouverture de compte</span><span class="card__hint">Déposées depuis la page de connexion</span></div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Demandeur</th><th>E-mail</th><th>Téléphone</th><th>Compte demandé</th><th>Statut</th><th></th></tr></thead><tbody id="requestsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== ALERTES & SÉCURITÉ ========== -->
+      <section class="section" id="view-securite">
+        <div id="duressPanel"></div>
+        <div class="card">
+          <div class="card__head"><span class="card__title">Journal complet des accès et événements</span>
+            <div class="pill-tabs">
+              <button class="pill is-active" data-logfilter="">Tout</button>
+              <button class="pill" data-logfilter="alerts">Alertes</button>
+              <button class="pill" data-logfilter="silent">Détresse</button>
+              <button class="pill" data-logfilter="audit">Audit du personnel</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Niveau</th><th>E-mail</th><th>Message</th></tr></thead><tbody id="logsTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== ANALYSE ========== -->
+      <section class="section" id="view-analyse">
+        <div class="grid grid--2 mb">
+          <div class="card">
+            <div class="card__head"><span class="card__title">Crédits vs débits (DZD)</span><span class="card__hint">Toutes opérations DZD</span></div>
+            <div class="bars" id="anaBars"></div>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">Concentration des dépôts par client</span><span class="card__hint">Comptes DZD</span></div>
+            <div id="anaClients"></div>
+          </div>
+        </div>
+        <div class="grid grid--3">
+          <div class="card"><div class="stat"><span class="stat__label">Panier moyen d'opération</span><span class="stat__value" id="anaAvg">—</span><span class="stat__delta up">Toutes catégories</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Compte le plus alimenté</span><span class="stat__value" id="anaTop" style="font-size:1.05rem">—</span><span class="stat__delta up">Solde DZD</span></div></div>
+          <div class="card"><div class="stat"><span class="stat__label">Taux d'alertes</span><span class="stat__value" id="anaAlertRate">—</span><span class="stat__delta down">Sur les connexions</span></div></div>
+        </div>
+      </section>
+
+      <!-- ========== PERSONNEL (ADMINISTRATEUR) ========== -->
+      <section class="section" id="view-staff">
+        <div class="card">
+          <div class="card__head"><span class="card__title">Personnel de l'agence</span><span class="card__hint">Suspension / réactivation des comptes Agent &amp; Administrateur</span></div>
+          <p class="small muted">L'administrateur peut suspendre ou réactiver un membre du personnel. Un compte suspendu ne peut plus se connecter à aucun espace professionnel.</p>
+          <div class="table-wrap"><table class="tbl"><thead><tr><th>Matricule</th><th>Nom &amp; prénom</th><th>E-mail</th><th>Fonction</th><th>Rôle</th><th>Statut</th><th></th></tr></thead><tbody id="staffTable"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ========== PARAMÈTRES ========== -->
+      <section class="section" id="view-parametres">
+        <div class="card mb" id="pwdCard">
+          <div class="card__head"><span class="card__title">Changer mon mot de passe</span></div>
+          <div id="pwdAlert"></div>
+          <form id="pwdForm" autocomplete="off">
+            <div class="field"><label for="pwdCur">Mot de passe actuel</label>
+              <div class="input-group"><input class="input" type="password" id="pwdCur" required><button type="button" class="toggle-eye" data-toggle="pwdCur">Afficher</button></div>
+            </div>
+            <div class="field"><label for="pwdNew">Nouveau mot de passe</label>
+              <div class="input-group"><input class="input" type="password" id="pwdNew" placeholder="6 caractères minimum" required><button type="button" class="toggle-eye" data-toggle="pwdNew">Afficher</button></div>
+            </div>
+            <div class="field"><label for="pwdConf">Confirmer le nouveau mot de passe</label>
+              <div class="input-group"><input class="input" type="password" id="pwdConf" required><button type="button" class="toggle-eye" data-toggle="pwdConf">Afficher</button></div>
+            </div>
+            <button class="btn" type="submit">Mettre à jour le mot de passe</button>
+          </form>
+        </div>
+        <div class="grid grid--2">
+          <div class="card" id="codeFormsCard">
+            <div class="card__head"><span class="card__title">Codes secrets des espaces professionnels</span></div>
+            <div id="paramAlert"></div>
+            <p class="small muted">Chaque statut possède son propre code secret, exigé en plus de l'e-mail et du mot de passe. Un client ne peut donc jamais accéder à l'espace agent ni à l'espace administrateur. La modification est appliquée à <b>tous les comptes</b> de ce statut.</p>
+            <div class="legend mb">
+              <div class="legend__row"><span>Code agent actuel</span><span class="muted" style="margin-left:auto" id="curAgentCode">—</span></div>
+              <div class="legend__row"><span>Code administrateur actuel</span><span class="muted" style="margin-left:auto" id="curAdminCode">—</span></div>
+            </div>
+            <form id="agentCodeForm">
+              <div class="field"><label for="newAgentCode">Nouveau code secret agent</label><input class="input" id="newAgentCode" placeholder="6 caractères minimum"></div>
+              <button class="btn" type="submit">Mettre à jour le code agent</button>
+            </form>
+            <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+            <form id="adminCodeForm">
+              <div class="field"><label for="newAdminCode">Nouveau code secret administrateur</label><input class="input" id="newAdminCode" placeholder="6 caractères minimum"></div>
+              <button class="btn" type="submit">Mettre à jour le code administrateur</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card__head"><span class="card__title">État du système</span></div>
+            <div class="legend">
+              <div class="legend__row"><span class="legend__dot" style="background:var(--green-600)"></span> Service d'authentification — opérationnel</div>
+              <div class="legend__row"><span class="legend__dot" style="background:var(--green-600)"></span> Journal des accès — opérationnel</div>
+              <div class="legend__row"><span class="legend__dot" style="background:var(--green-600)"></span> Détection de contrainte — opérationnel</div>
+              <div class="legend__row"><span class="legend__dot" style="background:var(--gold-500)"></span> Taux de change — données simulées</div>
+            </div>
+            <div class="alert alert--info mt">Agence : <b>Agence Centrale — Alger (ALG-001)</b></div>
+            <button class="btn btn--ghost" id="resetDemoBtn">Réinitialiser les données de démonstration</button>
+          </div>
+        </div>
+
+        <div class="grid grid--2 mt">
+          <div class="card" id="dataCard">
+            <div class="card__head"><span class="card__title">Sauvegarde de la base (JSON)</span></div>
+            <div id="dataAlert"></div>
+            <p class="small muted">Exportez l'intégralité de la base de démonstration (clients, comptes, opérations, demandes, journaux) dans un fichier JSON, ou restaurez une base précédemment exportée.</p>
+            <div class="flex" style="gap:10px;flex-wrap:wrap">
+              <button class="btn" id="exportDbBtn" type="button">Exporter la base (JSON)</button>
+              <label class="btn btn--ghost" style="cursor:pointer">Importer une base<input type="file" id="importDbInput" accept="application/json,.json" hidden></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ==================== MODALE : DOSSIER CLIENT ==================== -->
+<div class="modal-overlay" id="clientModal">
+  <div class="modal">
+    <div class="modal__head">
+      <h3 class="card__title">Dossier client</h3>
+      <button class="modal__close" id="closeModal">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/store.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

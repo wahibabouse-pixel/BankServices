@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNA — Banque Nationale d'Algérie | Espace Client &amp; Banque</title>
+<meta name="description" content="Portail officiel de démonstration de la Banque Nationale d'Algérie : connexion client et espace administration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>/* Thème (auto/clair/sombre) appliqué avant l'affichage : pas de clignotement. */(function(){try{var t=localStorage.getItem('bna_theme_v1');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+</head>
+<body class="pub-body">
+
+<!-- ============================ NAVIGATION PUBLIQUE ============================ -->
+<header class="pub-nav">
+  <a class="brand brand--light" href="index.html">
+    <span class="brand__logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5-3.5 8.7-8 11-4.5-2.3-8-6-8-11V5l8-3z" fill="#C9A227"/>
+        <path d="M12 6.4l1.4 3 3.25.36-2.43 2.22.67 3.2L12 13.5l-2.89 1.68.67-3.2L7.35 9.76l3.25-.36L12 6.4z" fill="#06351f"/>
+      </svg>
+    </span>
+    <span class="brand__txt">
+      <span class="brand__name">BNA</span>
+      <span class="brand__sub">Banque Nationale</span>
+    </span>
+  </a>
+  <nav class="pub-nav__links">
+    <a href="#services">Services</a>
+    <a href="#securite">Sécurité</a>
+    <a href="#agences">Agences</a>
+    <a href="connexion.html">Connexion</a>
+  </nav>
+  <div class="pub-nav__cta" style="display:flex;align-items:center;gap:12px">
+    <button class="theme-toggle" data-theme-toggle aria-label="Basculer le thème"></button>
+    <span class="flag-chip">
+      <span class="flag"><svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#ffffff"/><mask id="dzcres1"><rect width="90" height="60" fill="#fff"/><circle cx="49.5" cy="30" r="9.5" fill="#000"/></mask><circle cx="45" cy="30" r="12" fill="#d21034" mask="url(#dzcres1)"/><path d="M53 23.5 L54.53 27.9 L59.18 27.99 L55.47 30.8 L56.82 35.26 L53 32.6 L49.18 35.26 L50.53 30.8 L46.82 27.99 L51.47 27.9 Z" fill="#d21034"/></svg></span>
+      Algérie
+    </span>
+    <a class="btn btn--gold btn--sm" href="connexion.html">Se connecter</a>
+  </div>
+</header>
+
+<!-- ============================ HERO ============================ -->
+<main class="hero">
+  <span class="hero__glow g1" aria-hidden="true"></span>
+  <span class="hero__glow g2" aria-hidden="true"></span>
+  <div class="hero__inner">
+    <!-- Colonne gauche : présentation -->
+    <div class="reveal">
+      <span class="hero__badge">
+        <span class="flag" style="width:22px;height:15px"><svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#ffffff"/><mask id="dzcres2"><rect width="90" height="60" fill="#fff"/><circle cx="49.5" cy="30" r="9.5" fill="#000"/></mask><circle cx="45" cy="30" r="12" fill="#d21034" mask="url(#dzcres2)"/><path d="M53 23.5 L54.53 27.9 L59.18 27.99 L55.47 30.8 L56.82 35.26 L53 32.6 L49.18 35.26 L50.53 30.8 L46.82 27.99 L51.47 27.9 Z" fill="#d21034"/></svg></span>
+        Portail sécurisé · Exercice académique
+      </span>
+      <h1>Votre banque, <span class="accent">nationale</span> et de proximité.</h1>
+      <p class="lead">
+        La Banque Nationale d'Algérie accompagne les particuliers et les entreprises à travers tout le
+        territoire. Consultez vos comptes, effectuez vos opérations et gérez votre épargne en toute sécurité.
+      </p>
+      <div class="hero__stats">
+        <div class="hero__stat"><b data-count="210" data-prefix="+">+ 210</b><span>Agences</span></div>
+        <div class="hero__stat"><b data-count="58">58</b><span>Wilayas</span></div>
+        <div class="hero__stat"><b data-count="24" data-suffix="/7">24/7</b><span>Assistance</span></div>
+      </div>
+      <div style="margin-top:28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <span class="flag flag--wave" style="width:60px;height:40px"><svg viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="45" height="60" fill="#006233"/><rect x="45" width="45" height="60" fill="#ffffff"/><mask id="dzcres3"><rect width="90" height="60" fill="#fff"/><circle cx="49.5" cy="30" r="9.5" fill="#000"/></mask><circle cx="45" cy="30" r="12" fill="#d21034" mask="url(#dzcres3)"/><path d="M53 23.5 L54.53 27.9 L59.18 27.99 L55.47 30.8 L56.82 35.26 L53 32.6 L49.18 35.26 L50.53 30.8 L46.82 27.99 L51.47 27.9 Z" fill="#d21034"/></svg></span>
+        <span style="font-weight:700;font-size:.86rem;color:rgba(255,255,255,.92)">Banque Nationale d'Algérie · الجمهورية الجزائرية</span>
+      </div>
+    </div>
+
+    <!-- Colonne droite : photo de l'agence + accès connexion -->
+    <div class="hero__photo reveal d1">
+      <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=agence%20bancaire%20moderne%20algerienne%20lumineuse%2C%20interieur%20clair%20avec%20comptoirs%20et%20logo%20vert%20et%20or%2C%20plantes%2C%20lumiere%20naturelle%2C%20photographie%20realiste%20lumineuse&image_size=landscape_4_3" alt="Agence de la Banque Nationale d'Algérie">
+      <div class="hero__photo-body">
+        <b>Agence Centrale — Alger</b>
+        <p class="small muted" style="margin:4px 0 14px">Ouvrez votre espace client ou votre accès banque en toute sécurité.</p>
+        <a class="btn btn--gold btn--block" href="connexion.html">Se connecter</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================ SERVICES ============================ -->
+<section class="section-pub reveal" id="services">
+  <div class="section-pub__head">
+    <div class="eyebrow">Nos services</div>
+    <h2>Une gamme complète pour vos finances</h2>
+    <p>Des solutions pensées pour les particuliers, les professionnels et les entreprises algériennes.</p>
+  </div>
+  <div class="grid grid--3" style="max-width:1120px;margin:0 auto;">
+    <article class="feature">
+      <div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <h3>Comptes &amp; cartes</h3>
+      <p>Comptes courants en DZD, EUR et USD, cartes de paiement et services de retrait dans tout le réseau.</p>
+    </article>
+    <article class="feature">
+      <div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg></div>
+      <h3>Virements &amp; change</h3>
+      <p>Transferts nationaux et internationaux, opérations de change multi-devises avec taux transparents.</p>
+    </article>
+    <article class="feature">
+      <div class="feature__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v4H3z"/><path d="M5 7v10a4 4 0 004 4h6a4 4 0 004-4V7"/></svg></div>
+      <h3>Épargne &amp; crédits</h3>
+      <p>Objectifs d'épargne, plans logement et crédits à la consommation avec accompagnement personnalisé.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ SÉCURITÉ ============================ -->
+<section class="section-pub reveal" id="securite" style="background:linear-gradient(180deg,var(--bg),var(--bg-2));">
+  <div class="section-pub__head">
+    <div class="eyebrow">Protection &amp; analyse</div>
+    <h2>Votre sécurité, notre priorité</h2>
+    <p>Une architecture de sécurité à plusieurs niveaux : authentification stricte, suivi des accès, et analyse continue des opérations.</p>
+  </div>
+  <div class="grid grid--4" style="max-width:1120px;margin:0 auto;">
+    <div class="card"><h3 class="card__title">Authentification sécurisée</h3><p class="small muted" style="margin:0">Séparation stricte des espaces client et banque, code secret obligatoire pour le personnel.</p></div>
+    <div class="card"><h3 class="card__title">Journal des accès</h3><p class="small muted" style="margin:0">Chaque connexion et opération est enregistrée et horodatée dans le tableau de bord banque.</p></div>
+    <div class="card"><h3 class="card__title">Alerte de contrainte</h3><p class="small muted" style="margin:0">Un code secondaire discret déclenche une alerte silencieuse vers l'agence, sans alerter l'auteur.</p></div>
+    <div class="card"><h3 class="card__title">Analyse des flux</h3><p class="small muted" style="margin:0">Visualisation des entrées/sorties par catégorie et détection des opérations inhabituelles.</p></div>
+  </div>
+</section>
+
+<!-- ============================ AGENCES ============================ -->
+<section class="section-pub reveal" id="agences">
+  <div class="section-pub__head">
+    <div class="eyebrow">Réseau national</div>
+    <h2>Près de vous, partout en Algérie</h2>
+  </div>
+  <div class="grid grid--3" style="max-width:1120px;margin:0 auto;">
+    <div class="card"><span class="badge badge--green">Alger</span><h3 class="card__title mt-s">Agence Centrale</h3><p class="small muted" style="margin:0">12 rue Didouche Mourad — Alger Centre<br>Dim. au Jeu. 08h00 → 16h00</p></div>
+    <div class="card"><span class="badge badge--green">Oran</span><h3 class="card__title mt-s">Agence Oran Centre</h3><p class="small muted" style="margin:0">07 rue des Frères Bouadou — Oran<br>Dim. au Jeu. 08h00 → 16h00</p></div>
+    <div class="card"><span class="badge badge--green">Constantine</span><h3 class="card__title mt-s">Agence Constantine</h3><p class="small muted" style="margin:0">Boulevard de l'ALN — Constantine<br>Dim. au Jeu. 08h00 → 16h00</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="brand">
+    <span class="brand__logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5-3.5 8.7-8 11-4.5-2.3-8-6-8-11V5l8-3z" fill="#C9A227"/>
+        <path d="M12 6.4l1.4 3 3.25.36-2.43 2.22.67 3.2L12 13.5l-2.89 1.68.67-3.2L7.35 9.76l3.25-.36L12 6.4z" fill="#06351f"/>
+      </svg>
+    </span>
+    <span class="brand__txt">
+      <span class="brand__name">BNA</span>
+      <span class="brand__sub">Banque Nationale d'Algérie</span>
+    </span>
+  </div>
+  <p>Site de démonstration à but pédagogique. Personnes, comptes et taux sont fictifs.</p>
+  <p class="tiny">© 2026 BNA — Tous droits réservés.</p>
+</footer>
+
+<script src="js/anim.js"></script>
+</body>
+</html>
